@@ -1,15 +1,13 @@
 class Solution {
-    public int subtractProductAndSum(int n) {
-
-        int prod = 1;
-        int sum = 0;
-
-        while(n>0){
-            sum+=n%10;
-            prod*=n%10;
-            n/=10;
+    public int func(int n , int s , int p){
+        if(n<=0){
+            return p-s;
         }
-        
-        return prod - sum;
+        s += n%10;
+        p *= n%10;
+        return func(n/10,s,p);
+    }
+    public int subtractProductAndSum(int n) {
+        return func(n,0,1);
     }
 }
