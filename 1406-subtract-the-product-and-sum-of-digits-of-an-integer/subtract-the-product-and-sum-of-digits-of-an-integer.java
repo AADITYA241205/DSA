@@ -3,9 +3,7 @@ class Solution {
         if(n<=0){
             return p-s;
         }
-        s += n%10;
-        p *= n%10;
-        return func(n/10,s,p);
+        return func(n/10,s+= n%10,p*= n%10);
     }
     public int subtractProductAndSum(int n) {
         return func(n,0,1);
