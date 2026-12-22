@@ -9,11 +9,9 @@ class Solution {
 
         helper(ls, nums, vis);
 
-        for(List<Integer> i:ans){
-            adj.add(i);
-        }
+        
 
-        return adj;
+        return adj = new ArrayList<>(ans);
 
     }
 
