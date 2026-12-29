@@ -1,15 +1,15 @@
 class Solution {
 
-    public void helper(int i , int sum , int target , List<Integer> arr, List<List<Integer>> ans , int[] cand){
-        if(sum==target){
+    public void helper(int i, int target , List<Integer> arr, List<List<Integer>> ans , int[] cand){
+        if(0==target){
             ans.add(new ArrayList<>(arr));
             return;
         }
-        if(sum>target || i==cand.length)return;
+        if(0>target || i==cand.length)return;
         arr.add(cand[i]);
-        helper(i,sum+cand[i],target,arr,ans,cand);
+        helper(i,target-cand[i],arr,ans,cand);
         arr.remove(arr.size()-1);
-        helper(i+1,sum,target,arr,ans,cand);
+        helper(i+1,target,arr,ans,cand);
 
     }
 
@@ -18,7 +18,7 @@ class Solution {
         List<List<Integer>> ans = new ArrayList<>();
         List<Integer> arr = new ArrayList<>();
 
-         helper(0,0,target,arr,ans,candidates);
+         helper(0,target,arr,ans,candidates);
 
          return ans;
         
