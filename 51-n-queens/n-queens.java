@@ -60,9 +60,7 @@ class Solution {
         char[][] matrix = new char[n][n];
 
         for (int i = 0; i < n; i++) {
-            for (int j = 0; j < n; j++) {
-                matrix[i][j] = '.';
-            }
+                Arrays.fill(matrix[i] , '.');
         }
         helper(ans, n, matrix, 0);
         return ans;
